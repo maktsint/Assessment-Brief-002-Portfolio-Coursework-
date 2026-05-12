@@ -47,4 +47,8 @@ const Api = {
   add: (payload) => request("/movies", { method: "POST", body: payload }),
   update: (id, payload) => request(`/movies/${id}`, { method: "PUT", body: payload }),
   remove: (id) => request(`/movies/${id}`, { method: "DELETE" }),
+  noteList: () => request("/notes"),
+  noteCreate: (payload) => request("/notes", { method: "POST", body: payload }),
+  noteUpdate: (id, payload) => request(`/notes/${id}`, { method: "PUT", body: payload }),
+  noteDelete: (id) => request(`/notes/${id}`, { method: "DELETE" }),
 };

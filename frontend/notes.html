@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>My Notes - Movie Tracker</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+
+  <header class="header">
+    <a class="brand" href="/index.html">
+      <span class="brand-mark">MT</span>
+      <span>Movie Tracker</span>
+    </a>
+    <nav class="primary-nav" aria-label="Primary">
+      <a class="nav-link" href="/index.html" data-nav="dashboard">
+        <span class="nav-icon" aria-hidden="true">&#9733;</span> Watchlist
+      </a>
+      <a class="nav-link" href="/notes.html" data-nav="notes">
+        <span class="nav-icon" aria-hidden="true">&#9998;</span> Notes
+      </a>
+    </nav>
+    <div class="header-tools">
+      <div class="user-menu" id="userMenu">
+        <button
+          type="button"
+          class="user-menu-trigger"
+          id="userMenuTrigger"
+          aria-haspopup="true"
+          aria-expanded="false"
+          aria-controls="userMenuDropdown"
+        >
+          <span class="avatar" id="userAvatar" aria-hidden="true">U</span>
+          <span class="user-chip" id="userChip"></span>
+          <span class="caret" aria-hidden="true">&#9662;</span>
+        </button>
+        <div class="user-menu-dropdown" id="userMenuDropdown" role="menu">
+          <a class="menu-item" href="/index.html" role="menuitem">Dashboard</a>
+          <a class="menu-item" href="/notes.html" role="menuitem">My Notes</a>
+          <div class="menu-divider" role="separator"></div>
+          <button type="button" class="menu-item danger-text" id="logoutBtn" role="menuitem">Logout</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="page-header">
+      <div>
+        <h1>My Notes</h1>
+        <p class="muted">Quick thoughts, journal entries, ideas - tied to a movie or free-form.</p>
+      </div>
+      <button type="button" id="newNoteBtn">+ New note</button>
+    </div>
+
+    <div id="notesStatus" class="notice" hidden></div>
+    <div class="notes-grid" id="notesList"></div>
+    <p class="empty" id="emptyNotes" hidden>You haven't created any notes yet. Click "New note" to start.</p>
+  </main>
+
+  <div class="modal-backdrop" id="noteModal" role="dialog" aria-modal="true" aria-labelledby="noteModalTitle">
+    <div class="modal">
+      <h2 id="noteModalTitle">New note</h2>
+      <form id="noteForm">
+        <label>Title
+          <input id="noteTitle" type="text" required maxlength="200" />
+        </label>
+        <label>Related movie (optional)
+          <input id="noteRelated" type="text" maxlength="255" placeholder="e.g. The Matrix" />
+        </label>
+        <label>Note
+          <textarea id="noteBody" rows="7" required placeholder="Write your thoughts..."></textarea>
+        </label>
+        <div class="button-row">
+          <button type="button" class="secondary" id="noteCancel">Cancel</button>
+          <button type="submit" id="noteSave">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="confirmModal" role="alertdialog" aria-modal="true" aria-labelledby="confirmTitle" aria-describedby="confirmMessage">
+    <div class="modal">
+      <h2 id="confirmTitle">Confirm</h2>
+      <p id="confirmMessage" class="muted"></p>
+      <div class="button-row">
+        <button type="button" class="secondary" id="confirmCancel">Cancel</button>
+        <button type="button" class="danger" id="confirmOk">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/ui.js"></script>
+  <script src="/js/notes.js"></script>
+</body>
+</html>
