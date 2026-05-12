@@ -17,6 +17,9 @@ class User(db.Model):
     movies = db.relationship(
         "Movie", backref="owner", lazy=True, cascade="all, delete-orphan"
     )
+    notes = db.relationship(
+        "Note", backref="owner", lazy=True, cascade="all, delete-orphan"
+    )
 
     def set_password(self, raw_password):
         self.password_hash = generate_password_hash(raw_password)
@@ -62,6 +65,32 @@ class Movie(db.Model):
             "rating": self.rating,
             "review": self.review,
             "watched": self.watched,
+            "created_at": self.created_at.isoformat() if self.created_at else None,
+            "updated_at": self.updated_at.isoformat() if self.updated_at else None,
+        }
+
+
+class Note(db.Model):
+    __tablename__ = "notes"
+
+    id = db.Column(db.Integer, primary_key=True)
+    user_id = db.Column(
+        db.Integer, db.ForeignKey("users.id", ondelete="CASCADE"), nullable=False, index=True
+    )
+    title = db.Column(db.String(200), nullable=False)
+    body = db.Column(db.Text, nullable=False)
+    related_movie_title = db.Column(db.String(255), nullable=True)
+    created_at = db.Column(db.DateTime, default=datetime.utcnow, nullable=False)
+    updated_at = db.Column(
+        db.DateTime, default=datetime.utcnow, onupdate=datetime.utcnow, nullable=False
+    )
+
+    def to_dict(self):
+        return {
+            "id": self.id,
+            "title": self.title,
+            "body": self.body,
+            "related_movie_title": self.related_movie_title,
             "created_at": self.created_at.isoformat() if self.created_at else None,
             "updated_at": self.updated_at.isoformat() if self.updated_at else None,
         }
