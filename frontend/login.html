@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sign in - Movie Tracker</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <main class="auth-card">
+    <h1>Welcome back</h1>
+    <p class="muted">Sign in to access your watchlist.</p>
+
+    <form id="loginForm" novalidate>
+      <label>Username or email
+        <input id="identifier" type="text" required autocomplete="username" />
+      </label>
+      <label>Password
+        <input id="password" type="password" required autocomplete="current-password" />
+      </label>
+      <div class="notice error" id="errorBox" hidden></div>
+      <button type="submit" id="submitBtn">Sign in</button>
+    </form>
+
+    <p style="text-align:center" class="muted">
+      New here? <a href="/register.html">Create an account</a>
+    </p>
+  </main>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/auth.js"></script>
+  <script>
+    if (Auth.isAuthenticated()) window.location.replace("/index.html");
+
+    const form = document.getElementById("loginForm");
+    const errorBox = document.getElementById("errorBox");
+    const submitBtn = document.getElementById("submitBtn");
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      errorBox.hidden = true;
+      submitBtn.disabled = true;
+      try {
+        const identifier = document.getElementById("identifier").value.trim();
+        const password = document.getElementById("password").value;
+        await Auth.login(identifier, password);
+        window.location.replace("/index.html");
+      } catch (err) {
+        errorBox.textContent = err.message;
+        errorBox.hidden = false;
+      } finally {
+        submitBtn.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>

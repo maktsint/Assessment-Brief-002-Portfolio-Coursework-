@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Create account - Movie Tracker</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <main class="auth-card">
+    <h1>Create your account</h1>
+    <p class="muted">Start tracking films and series in seconds.</p>
+
+    <form id="registerForm" novalidate>
+      <label>Username
+        <input id="username" type="text" minlength="3" required autocomplete="username" />
+      </label>
+      <label>Email
+        <input id="email" type="email" required autocomplete="email" />
+      </label>
+      <label>Password
+        <input id="password" type="password" minlength="8" required autocomplete="new-password" />
+      </label>
+      <div class="notice error" id="errorBox" hidden></div>
+      <button type="submit" id="submitBtn">Sign up</button>
+    </form>
+
+    <p style="text-align:center" class="muted">
+      Already a member? <a href="/login.html">Sign in</a>
+    </p>
+  </main>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/auth.js"></script>
+  <script>
+    if (Auth.isAuthenticated()) window.location.replace("/index.html");
+
+    const form = document.getElementById("registerForm");
+    const errorBox = document.getElementById("errorBox");
+    const submitBtn = document.getElementById("submitBtn");
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      errorBox.hidden = true;
+      submitBtn.disabled = true;
+      try {
+        const username = document.getElementById("username").value.trim();
+        const email = document.getElementById("email").value.trim();
+        const password = document.getElementById("password").value;
+        await Auth.register(username, email, password);
+        window.location.replace("/index.html");
+      } catch (err) {
+        errorBox.textContent = err.message;
+        errorBox.hidden = false;
+      } finally {
+        submitBtn.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>
