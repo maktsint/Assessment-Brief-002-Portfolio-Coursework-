@@ -5,6 +5,7 @@ from sqlalchemy.exc import OperationalError
 
 from config import Config
 from extensions import db, jwt
+from routes.auth_routes import auth_bp
 
 
 def create_app(config_object=Config):
@@ -13,6 +14,8 @@ def create_app(config_object=Config):
 
     db.init_app(app)
     jwt.init_app(app)
+
+    app.register_blueprint(auth_bp, url_prefix="/api/auth")
 
     @app.get("/api/health")
     def health():
@@ -29,6 +32,18 @@ def create_app(config_object=Config):
     @app.errorhandler(500)
     def _server_error(_err):
         return jsonify(error="Internal server error."), 500
+
+    @jwt.unauthorized_loader
+    def _missing_token(_msg):
+        return jsonify(error="Authentication required."), 401
+
+    @jwt.invalid_token_loader
+    def _invalid_token(_msg):
+        return jsonify(error="Invalid authentication token."), 401
+
+    @jwt.expired_token_loader
+    def _expired_token(_hdr, _payload):
+        return jsonify(error="Session expired. Please sign in again."), 401
 
     _initialize_database(app)
     return app
