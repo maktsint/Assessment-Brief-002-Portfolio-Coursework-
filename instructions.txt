@@ -1,0 +1,23 @@
+Project Context: Academic Portfolio for Cloud Technologies (SWE5308).
+Task: Build a full-stack web application. The case study is a "Personal Movie/Series Tracker".
+
+Technical Requirements:
+1. Frontend: HTML, CSS, Vanilla JS. Keep it clean, modern, and accessible.
+2. Backend: Python with Flask.
+3. Database: MySQL.
+4. Infrastructure: Fully dockerized using docker-compose.yml. Must include Nginx acting as a reverse proxy.
+
+Features Required:
+- User registration and authentication (secure password hashing with Werkzeug or Passlib).
+- CRUD operations: Authenticated users can Create (add), Read (view), Update (rate/review), and Delete movies from their personal watchlist.
+- External API: Make at least one server-side API request from the Flask backend to a free public API (e.g., OMDB API or TMDB) to fetch movie details based on user search.
+
+Code Quality & Architecture Standards (CRITICAL):
+- Write production-grade, clean, DRY (Don't Repeat Yourself), and modular code.
+- Avoid overly verbose or generic "AI-style" comments. Use concise, human-like, professional comments only where necessary to explain complex logic or routes.
+- Implement proper error handling, sensible variable names, and clear routing structure.
+- Structure the project professionally: separate directories for templates, static files, and modularize the Python code if necessary.
+- Include a secure way to manage environment variables (e.g., .env file integration).
+
+Output Requirements:
+Generate the complete folder structure, app.py, HTML/CSS/JS files, requirements.txt, Dockerfiles (for Flask and Nginx), nginx.conf, and the complete docker-compose.yml. Write the files directly to the file system.
