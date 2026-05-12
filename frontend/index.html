@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>My Watchlist - Movie Tracker</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+
+  <header class="header">
+    <a class="brand" href="/index.html">
+      <span class="brand-mark">MT</span>
+      <span>Movie Tracker</span>
+    </a>
+    <nav class="primary-nav" aria-label="Primary">
+      <a class="nav-link" href="/index.html" data-nav="dashboard">
+        <span class="nav-icon" aria-hidden="true">&#9733;</span> Watchlist
+      </a>
+      <a class="nav-link" href="/notes.html" data-nav="notes">
+        <span class="nav-icon" aria-hidden="true">&#9998;</span> Notes
+      </a>
+    </nav>
+    <div class="header-tools">
+      <div class="user-menu" id="userMenu">
+        <button
+          type="button"
+          class="user-menu-trigger"
+          id="userMenuTrigger"
+          aria-haspopup="true"
+          aria-expanded="false"
+          aria-controls="userMenuDropdown"
+        >
+          <span class="avatar" id="userAvatar" aria-hidden="true">U</span>
+          <span class="user-chip" id="userChip"></span>
+          <span class="caret" aria-hidden="true">&#9662;</span>
+        </button>
+        <div class="user-menu-dropdown" id="userMenuDropdown" role="menu">
+          <a class="menu-item" href="/index.html" role="menuitem">Dashboard</a>
+          <a class="menu-item" href="/notes.html" role="menuitem">My Notes</a>
+          <div class="menu-divider" role="separator"></div>
+          <button type="button" class="menu-item danger-text" id="logoutBtn" role="menuitem">Logout</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1>Search and add titles</h1>
+    <form class="search-bar" id="searchForm" autocomplete="off">
+      <input
+        id="searchInput"
+        type="search"
+        placeholder="Search OMDb (e.g. The Matrix)"
+        aria-label="Search movies"
+        required
+      />
+      <button type="submit">Search</button>
+    </form>
+
+    <div id="searchStatus" class="notice" hidden></div>
+    <div class="grid" id="searchResults" aria-live="polite"></div>
+
+    <h2 class="section-title">Your watchlist</h2>
+    <div id="listStatus" class="notice" hidden></div>
+    <div class="grid" id="watchlist"></div>
+    <p class="empty" id="emptyHint" hidden>
+      You haven't saved anything yet. Search above to start your list.
+    </p>
+  </main>
+
+  <div class="modal-backdrop" id="editModal" role="dialog" aria-modal="true" aria-labelledby="editTitle">
+    <div class="modal">
+      <h2 id="editTitle">Rate / Review</h2>
+      <form id="editForm">
+        <label>Rating (1-10)
+          <input type="number" id="editRating" min="1" max="10" inputmode="numeric" />
+        </label>
+        <label>Review
+          <textarea id="editReview" rows="4" placeholder="Your thoughts..."></textarea>
+        </label>
+        <label class="checkbox-row">
+          <input type="checkbox" id="editWatched" /> Marked as watched
+        </label>
+        <div class="button-row">
+          <button type="button" class="secondary" id="editCancel">Cancel</button>
+          <button type="submit">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="confirmModal" role="alertdialog" aria-modal="true" aria-labelledby="confirmTitle" aria-describedby="confirmMessage">
+    <div class="modal">
+      <h2 id="confirmTitle">Confirm</h2>
+      <p id="confirmMessage" class="muted"></p>
+      <div class="button-row">
+        <button type="button" class="secondary" id="confirmCancel">Cancel</button>
+        <button type="button" class="danger" id="confirmOk">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/ui.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>
