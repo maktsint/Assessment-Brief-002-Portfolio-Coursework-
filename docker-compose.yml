@@ -48,6 +48,22 @@ services:
     networks:
       - mvt_net
 
+  phpmyadmin:
+    image: phpmyadmin:5.2
+    container_name: mvt_phpmyadmin
+    restart: unless-stopped
+    environment:
+      PMA_HOST: db
+      PMA_PORT: 3306
+      UPLOAD_LIMIT: 64M
+    ports:
+      - "8081:80"
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - mvt_net
+
 volumes:
   db_data:
 
