@@ -51,4 +51,7 @@ const Api = {
   noteCreate: (payload) => request("/notes", { method: "POST", body: payload }),
   noteUpdate: (id, payload) => request(`/notes/${id}`, { method: "PUT", body: payload }),
   noteDelete: (id) => request(`/notes/${id}`, { method: "DELETE" }),
+  adminListUsers: () => request("/admin/users"),
+  adminResetPassword: (id, password) => request(`/admin/users/${id}/password`, { method: "PATCH", body: { password } }),
+  adminDeleteUser: (id) => request(`/admin/users/${id}`, { method: "DELETE" }),
 };
