@@ -17,7 +17,12 @@ def _issue_token(user):
     token = create_access_token(identity=str(user.id))
     return {
         "token": token,
-        "user": {"id": user.id, "username": user.username, "email": user.email},
+        "user": {
+            "id": user.id,
+            "username": user.username,
+            "email": user.email,
+            "is_admin": user.is_admin,
+        },
     }
 
 

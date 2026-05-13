@@ -5,6 +5,7 @@ from sqlalchemy.exc import OperationalError
 
 from config import Config
 from extensions import db, jwt
+from routes.admin_routes import admin_bp
 from routes.auth_routes import auth_bp
 from routes.movie_routes import movies_bp
 from routes.notes_routes import notes_bp
@@ -20,6 +21,7 @@ def create_app(config_object=Config):
     app.register_blueprint(auth_bp, url_prefix="/api/auth")
     app.register_blueprint(movies_bp, url_prefix="/api/movies")
     app.register_blueprint(notes_bp, url_prefix="/api/notes")
+    app.register_blueprint(admin_bp, url_prefix="/api/admin")
 
     @app.get("/api/health")
     def health():

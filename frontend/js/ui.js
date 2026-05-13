@@ -111,6 +111,9 @@ function initChrome(activeNav) {
     if (userChip) userChip.textContent = user.username;
     if (userAvatar) userAvatar.textContent = (user.username || "U").charAt(0).toUpperCase();
   }
+  if (user && user.is_admin) {
+    document.querySelectorAll(".admin-only").forEach((el) => el.classList.add("visible"));
+  }
   if (activeNav) {
     document.querySelectorAll("[data-nav]").forEach((el) => {
       el.classList.toggle("active", el.dataset.nav === activeNav);

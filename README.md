@@ -58,3 +58,38 @@ The MySQL data volume (`db_data`) persists across restarts. Run
 | GET    | `/health`             | no   | Liveness probe                         |
 
 JWTs are passed as `Authorization: Bearer <token>` on protected endpoints.
+
+## Admin role
+
+Users have an `is_admin` flag (defaults to `False`). Admin users see an extra
+"Admin" entry in the navbar that opens `/admin.html`, where they can list every
+account, reset another user's password, or delete an account (with cascade on
+that user's movies and notes).
+
+Admin endpoints (prefixed with `/api/admin`, JWT + admin required):
+
+| Method | Path                       | Description                |
+|--------|----------------------------|----------------------------|
+| GET    | `/users`                   | List every user            |
+| PATCH  | `/users/<id>/password`     | Reset a user's password    |
+| DELETE | `/users/<id>`              | Delete a user (cascade)    |
+
+### Promoting a user to admin
+
+For a fresh database the `is_admin` column is created automatically by
+`db.create_all()`. To grant a user admin rights, open phpMyAdmin at
+`http://localhost:8081` and run:
+
+```sql
+UPDATE movietracker.users SET is_admin = TRUE WHERE username = 'your_username';
+```
+
+If you are upgrading an existing database (the column did not exist before),
+add it first:
+
+```sql
+ALTER TABLE movietracker.users ADD COLUMN is_admin BOOLEAN NOT NULL DEFAULT FALSE;
+```
+
+Log out and log back in so the new flag is loaded into the browser's local
+session.
